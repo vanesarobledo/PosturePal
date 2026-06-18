@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { initPose, sendFrame, stopPose } from '@/services/postureService'
+import pal from '../../../images/posture-outline.png'
+
 
 // Landmark indices we care about
 const TRACKED = [0, 7, 8, 11, 12, 23, 24] // nose, ears, shoulders, hips
@@ -152,6 +154,11 @@ export default function CameraView({ onPoseResults }) {
         width={640}
         height={480}
       />
+
+      {/* Pose outline */}
+      <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 ">
+        <img src={pal} alt="" />
+      </div>
 
       {/* Loading overlay */}
       {camStatus === 'loading' && (
